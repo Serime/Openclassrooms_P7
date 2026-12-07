@@ -7,7 +7,7 @@ COPY src ./src
 RUN npm run build \
  && find dist -name '*.map' -delete
 
-FROM nginx:1.30.6-alpine3.24@sha256:0e52bd054126cdc040b1276c0af347aeb02a41b9cfe305d6094767ac30e97949 AS runtime
+FROM nginx:1.31-alpine3.24@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae AS runtime
 RUN apk upgrade --no-cache \
  && apk del --no-cache curl
 ENV NGINX_ENTRYPOINT_QUIET_LOGS=1
